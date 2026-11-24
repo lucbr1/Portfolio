@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Terrain 3D Procédural</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../css/screens.css">
+</head>
+
+<body>
+  <div data-include="site-header"></div>
+
+  <main>
+    <h1>Terrain 3D Procédural <br> Déformation dynamique & C# Job System</h1>
+
+    <a class="nav-btn download-btn" href="https://github.com/lucbr1/3D_procedural" target="_blank">
+      Télécharger
+    </a>
+
+    <section class="content-grid">
+
+      <div class="panel video-container" id="section-demo">
+        <video controls>
+          <source src="../../Resources/3DProcedural/presentation.webm" type="video/webm">
+          Votre navigateur ne supporte pas la lecture vidéo.
+        </video>
+      </div>
+
+      <div class="panel summary-panel" id="section-en-bref">
+        <h2>En bref</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <p>Génération de <strong>terrain 3D par chunks</strong> sur Unity avec <strong>déformation dynamique</strong> du maillage en temps réel.</p>
+          </div>
+          <div class="summary-card">
+            <p>Optimisation bas niveau avec multithreading via le <strong>C# Job System</strong> et gestion du <strong>LOD.</strong></p>
+          </div>
+          <div class="summary-card">
+            <p>Déformation du terrain selon des <strong>height maps</strong> et des <strong>fonctions mathématiques.</strong></p>
+          </div>
+          <div class="summary-card">
+            <p><strong>Overlay de debug</strong> affichant la configuration du terrain et les commandes possibles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="img-container">
+        <div
+          class="slot-image describe-image zoomable"
+          style="background-image: url('../../Resources/3DProcedural/paysage.webp');"
+          data-description="Exemple de vue globale du terrain 3D procédural"
+          aria-label="Exemple de vue globale du terrain 3D procédural"
+          role="img">
+        </div>
+      </div>
+
+      <div class="panel context" id="section-contexte">
+        <h2>Contexte</h2>
+        <div>
+            <p>Ce projet académique avait pour objectif d'explorer la <strong>génération procédurale 3D</strong> et l'<strong>optimisation bas niveau</strong> d'applications temps réel sur Unity.<br><br>
+              L'enjeu principal résidait dans le développement d'un système de <strong>terrain déformable en temps réel</strong> par l'utilisateur (élever ou creuser la surface), sans provoquer de ralentissements de rafraîchissement ni de surallocation mémoire.<br><br>
+              Pour répondre à ces contraintes, nous avons mis en place une architecture basée sur un <strong>découpage en chunks</strong>, l'exploitation du <strong>C# Job System</strong> pour déporter les calculs lourds hors du thread principal, et l'intégration d'un système dynamique de <strong>Level of Detail (LOD)</strong>.<br><br>
+              Un outil complet de <strong>profiling et debug intégré</strong> a également été développé pour analyser les performances exactes en temps réel.</p>
+        </div>
+      </div>
+
+      <article class="step-slider">
+        <span class="step-arrow step-arrow-left">&#8592;</span>
+        <div class="step-img describe-image" data-description=""></div>
+        <div class="panel step-content">
+            <h2 class="step-title"></h2>
+            <p class="step-description"></p>
+        </div>
+        <span class="step-arrow step-arrow-right">&#8594;</span>
+      </article>
+      <script type="application/json" data-role="steps">
+        [
+          {
+            "title": "Déformation dynamique du maillage",
+            "description": "Interaction temps réel pour <strong>élever ou creuser le terrain</strong> avec ajustement du rayon, de l'intensité, des métriques de distance et mode prévisualisation.",
+            "img": "../../Resources/3DProcedural/deformation.webp",
+            "imgDescription": "Aperçu du pinceau de déformation et modification du relief en direct"
+          },
+          {
+            "title": "Déformation à l'aide de height maps et de fonctions mathématiques",
+            "description": "Possibilité de déformer le terrain selon des <strong>height maps</strong> ou des <strong>fonctions mathématiques</strong> (sinus, cosinus, parabole, etc.) pour créer des reliefs variés.",
+            "img": "../../Resources/3DProcedural/heightmap.webp",
+            "imgDescription": "Exemple du terrain déformé par une height map"
+          },
+          {
+            "title": "Calcul des normales et optimisation du rendu",
+            "description": "Support de plusieurs <strong>algorithmes de calcul de normales</strong> permutables en temps réel pour balancer fidélité visuelle et coût processeur.",
+            "img": "../../Resources/3DProcedural/normales.webp",
+            "imgDescription": "Visualisation des normales affichées sur le maillage"
+          },
+          {
+            "title": "Système de chunks",
+            "description": "Génération procédurale de maillages par <strong>chunks</strong>, avec <strong>extension automatique</strong> de la grille lors du déplacement.",
+            "img": "../../Resources/3DProcedural/chunk.webp",
+            "imgDescription": "Visualisation de l'ajout d'un chunk au terrain 3D"
+          },    
+          {
+            "title": "Gestion du niveau de détails (LOD)",
+            "description": "Adaptation dynamique du <strong>niveau de détails (LOD 0, 1, 2)</strong> selon la distance à la caméra.",
+            "img": "../../Resources/3DProcedural/LOD.webp",
+            "imgDescription": "Démonstration de la baisse de résolution du maillage en fonction de la distance caméra"
+          },
+          {
+            "title": "Overlay de debugging",
+            "description": "Panneau de contrôle complet affichant les <strong>métriques techniques clés</strong> ainsi que les <strong>commandes disponibles</strong> pour interagir avec le terrain.",
+            "img": "../../Resources/3DProcedural/UI.webp",
+            "imgDescription": "Fenêtre de débogage affichant les statistiques de performance en temps réel"
+          }
+        ]
+      </script>
+
+      <div class="panel missions" id="section-missions">
+        <h2>Missions</h2>
+        <div class="missions-columns">
+          <ul>
+            <li>Concevoir le <strong>générateur procédural de maillages</strong> (gestion des tableaux de Vector3 et indices de triangles).</li>
+            <li>Implémenter l'architecture de <strong>grille de chunks dynamique.</strong></li>
+            <li>Paralléliser les calculs de déformation et de normales avec le <strong>C# Job System.</strong></li>
+          </ul>
+          <ul>
+            <li>Développer les algorithmes de <strong>déformation.</strong></li>
+            <li>Mettre en place la logique de <strong>LOD dynamique.</strong></li>
+            <li>Concevoir l'<strong>overlay de profiling F1</strong> avec TextMeshPro pour le suivi en temps réel des métriques.</li>
+          </ul>
+        </div>
+      </div>
+
+      <article class="missions-skills" id="section-competences">
+        <div class="panel skills">
+          <h2>Compétences</h2>
+          <ul>
+            <li>Génération de <strong>maillages 3D procéduraux</strong> par code.</li>
+            <li>Optimisation des <strong>structures de données</strong> et gestion mémoire.</li>
+            <li>Conception d'outils de <strong>profiling et debugging</strong> pour le jeu vidéo.</li>
+            <li>Implémentation d'algorithmes géométriques (calculs de normales, fonctions de distance).</li>
+          </ul>
+        </div>
+
+        <div class="panel skills">
+          <h2>Compétences académiques</h2>
+          <ul>
+            <li>Réaliser un développement d’<strong>application.</strong></li>
+            <li><strong>Optimiser</strong> des applications.</li>
+            <li>Gérer des <strong>données</strong> de l’information.</li>
+            <li>Collaborer au sein d’une <strong>équipe informatique.</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="panel conclusion conclusion-panel" id="section-conclusion">
+        <h2>Conclusion</h2>
+        <div>
+          <p>Ce projet a été une opportunité majeure d'approfondir les problématiques d'<strong>optimisation bas niveau</strong> et de <strong>rendu 3D procédural</strong> avec Unity.<br><br>
+          La confrontation entre la complexité des calculs géométriques en temps réel et la nécessité de maintenir une fluidité constante a mis en évidence l'apport fondamental du multithreading avec le <strong>C# Job System</strong>.<br><br>
+          Cette expérience a transformé ma façon de concevoir le code en m'orientant vers une <strong>approche Data-Oriented (DOD)</strong>. 
+          Elle m'a permis de développer une compréhension fine de la <strong>gestion mémoire</strong> et du partage des charges de calcul entre processeur et carte graphique lors de la génération de maillages complexes.</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="../../js/screens.js"></script>
+</body>
+</html>

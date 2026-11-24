@@ -24,8 +24,8 @@ headerTemplate.innerHTML = `
     <nav>
         <img src="../Resources/Name.webp" alt="Photo profil" class="describe-image" data-description="" />
         <div class="nav-links">
-            <button class="nav-btn" type="button" data-url="profile.html">Profile</button>
-            <button class="nav-btn nav-btn-secondary" type="button" data-url="log.html">Logout</button>
+            <button class="nav-btn" type="button" data-url="profile.html">Profil</button>
+            <button class="nav-btn nav-btn-secondary" type="button" data-url="log.html">Se déconnecter</button>
         </div>
     </nav>
 </header>`;
